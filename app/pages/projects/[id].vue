@@ -181,6 +181,65 @@ const exportCollection = () => {
     window.open(`/api/projects/${projectId.value}/export`, '_blank')
 }
 
+// MCP share tokens
+type ShareToken = {
+    id: string
+    token: string
+    scope: 'project' | 'folder' | 'api'
+    target_id: string
+    name: string | null
+    created_at: number
+    revoked_at: number | null
+}
+
+const showTokens = ref(false)
+const tokens = ref<ShareToken[]>([])
+const refreshTokens = async () => {
+    tokens.value = await $fetch<ShareToken[]>('/api/share-tokens', { query: { project_id: projectId.value } })
+}
+
+const mcpBaseUrl = computed(() => (typeof window !== 'undefined' ? window.location.origin : '') + '/mcp/')
+
+const buildMcpUrl = (token: string) => mcpBaseUrl.value + token
+
+const copyToClipboard = async (text: string) => {
+    try {
+        await navigator.clipboard.writeText(text)
+        toast.add({ title: 'MCP 連結已複製', description: text, color: 'success' })
+    } catch {
+        toast.add({ title: '無法寫入剪貼簿', description: text, color: 'warning' })
+    }
+}
+
+const createAndCopyToken = async (scope: 'project' | 'folder' | 'api', targetId: string, name: string) => {
+    const t = await $fetch<ShareToken>('/api/share-tokens', {
+        method: 'POST',
+        body: { scope, target_id: targetId, project_id: projectId.value, name }
+    })
+    await copyToClipboard(buildMcpUrl(t.token))
+    await refreshTokens()
+}
+
+const onShareMcp = (scope: 'folder' | 'api', id: string, name: string) => createAndCopyToken(scope, id, name)
+const shareProjectMcp = () => createAndCopyToken('project', projectId.value, tree.value!.project.name)
+
+const revokeToken = async (id: string) => {
+    if (!confirm('撤銷後此連結立即失效')) return
+    await $fetch(`/api/share-tokens/${id}`, { method: 'DELETE' })
+    await refreshTokens()
+}
+
+const scopeLabel = (t: ShareToken) => {
+    if (t.scope === 'project') return '專案'
+    if (t.scope === 'folder') return '資料夾'
+    return 'API'
+}
+
+const openTokenManager = async () => {
+    await refreshTokens()
+    showTokens.value = true
+}
+
 const envItems = computed(() => tree.value?.environments.map(e => ({ value: e.id, label: e.name })) || [])
 const activeEnvId = computed(() => tree.value?.environments.find(e => e.is_active)?.id || '')
 
@@ -213,6 +272,7 @@ const rightWidth = ref(300)
                 @rename-api="renameApi"
                 @delete-folder="deleteFolder"
                 @delete-api="deleteApi"
+                @share-mcp="onShareMcp"
             />
         </aside>
 
@@ -240,6 +300,15 @@ const rightWidth = ref(300)
                     />
                 </div>
                 <div class="flex-1" />
+                <UButton
+                    size="xs"
+                    variant="ghost"
+                    color="neutral"
+                    icon="i-lucide-share-2"
+                    @click="openTokenManager"
+                >
+                    MCP
+                </UButton>
                 <UButton
                     size="xs"
                     variant="ghost"
@@ -383,6 +452,89 @@ const rightWidth = ref(300)
                         >
                             新增
                         </UButton>
+                    </div>
+                </div>
+            </template>
+        </UModal>
+
+        <!-- MCP Tokens Modal -->
+        <UModal v-model:open="showTokens">
+            <template #content>
+                <div class="p-5 max-h-[80vh] flex flex-col">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h2 class="text-lg font-semibold text-[var(--text)]">
+                                MCP 分享連結
+                            </h2>
+                            <p class="text-xs text-[var(--text-3)] mt-1">
+                                把連結貼到支援 MCP 的 AI client (Claude Desktop / Cursor 等)，AI 即可呼叫此範圍的 API。
+                            </p>
+                        </div>
+                        <UButton
+                            size="xs"
+                            color="primary"
+                            icon="i-lucide-plus"
+                            @click="shareProjectMcp"
+                        >
+                            產生整個專案的連結
+                        </UButton>
+                    </div>
+
+                    <p class="text-xs text-[var(--text-4)] mb-3">
+                        在左側 tree 對 folder / api 按右鍵也能產 scope 較小的連結
+                    </p>
+
+                    <div class="flex-1 overflow-y-auto -mx-5 px-5">
+                        <div
+                            v-if="!tokens.length"
+                            class="text-center py-8 text-sm text-[var(--text-3)]"
+                        >
+                            尚未產生任何連結
+                        </div>
+                        <div
+                            v-for="t in tokens"
+                            :key="t.id"
+                            class="border border-[var(--border)] rounded-[var(--radius)] p-3 mb-2"
+                            :class="t.revoked_at ? 'opacity-50' : ''"
+                        >
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--text-2)] font-medium">
+                                    {{ scopeLabel(t) }}
+                                </span>
+                                <span class="text-sm text-[var(--text)] font-medium">{{ t.name || t.target_id }}</span>
+                                <span
+                                    v-if="t.revoked_at"
+                                    class="text-xs text-[var(--rose-fg)] ml-1"
+                                >已撤銷</span>
+                                <div class="flex-1" />
+                                <button
+                                    v-if="!t.revoked_at"
+                                    class="text-[var(--text-3)] hover:text-[var(--rose-fg)] size-7 inline-flex items-center justify-center rounded hover:bg-[var(--surface-3)]"
+                                    title="撤銷"
+                                    @click="revokeToken(t.id)"
+                                >
+                                    <UIcon
+                                        name="i-lucide-trash-2"
+                                        class="size-3.5"
+                                    />
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <code class="flex-1 min-w-0 truncate text-xs font-mono px-2 py-1.5 rounded bg-[var(--surface-2)] text-[var(--text-2)]">
+                                    {{ buildMcpUrl(t.token) }}
+                                </code>
+                                <UButton
+                                    v-if="!t.revoked_at"
+                                    size="xs"
+                                    variant="outline"
+                                    color="neutral"
+                                    icon="i-lucide-copy"
+                                    @click="copyToClipboard(buildMcpUrl(t.token))"
+                                >
+                                    複製
+                                </UButton>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </template>

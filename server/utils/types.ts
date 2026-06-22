@@ -79,6 +79,17 @@ export type EnvVarRow = {
     secret: number
 }
 
+export type ShareTokenRow = {
+    id: string
+    token: string
+    scope: 'project' | 'folder' | 'api'
+    project_id: string
+    target_id: string
+    name: string | null
+    created_at: number
+    revoked_at: number | null
+}
+
 export type ProjectVarRow = {
     id: string
     project_id: string

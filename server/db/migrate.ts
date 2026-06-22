@@ -74,6 +74,23 @@ const MIGRATIONS: Array<{ id: number, sql: string }> = [
             );
             CREATE UNIQUE INDEX IF NOT EXISTS idx_project_vars_unique ON project_vars(project_id, key);
         `
+    },
+    {
+        id: 2,
+        sql: `
+            CREATE TABLE IF NOT EXISTS share_tokens (
+                id           TEXT PRIMARY KEY,
+                token        TEXT NOT NULL UNIQUE,
+                scope        TEXT NOT NULL,           -- 'project' | 'folder' | 'api'
+                project_id   TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                target_id    TEXT NOT NULL,
+                name         TEXT,
+                created_at   INTEGER NOT NULL,
+                revoked_at   INTEGER
+            );
+            CREATE INDEX IF NOT EXISTS idx_share_tokens_project ON share_tokens(project_id);
+            CREATE INDEX IF NOT EXISTS idx_share_tokens_token ON share_tokens(token);
+        `
     }
 ]
 

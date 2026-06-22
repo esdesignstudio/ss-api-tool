@@ -23,6 +23,7 @@ const emit = defineEmits<{
     updateRenameValue: [v: string]
     deleteFolder: [id: string]
     deleteApi: [id: string]
+    shareMcp: [scope: 'folder' | 'api', id: string, name: string]
 }>()
 
 const pad = computed(() => `${(props.depth * 12) + 8}px`)
@@ -36,12 +37,17 @@ const menuItems = computed(() => {
                 { label: '新增子資料夾', icon: 'i-lucide-folder-plus', onSelect: () => emit('createFolder', props.node.id) }
             ],
             [
+                { label: '複製 MCP 連結', icon: 'i-lucide-link', onSelect: () => emit('shareMcp', 'folder', props.node.id, props.node.name) }
+            ],
+            [
                 { label: '重新命名', icon: 'i-lucide-pencil', onSelect: () => emit('startRename', props.node) },
                 { label: '刪除', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => emit('deleteFolder', props.node.id) }
             ]
         ]
     }
     return [[
+        { label: '複製 MCP 連結', icon: 'i-lucide-link', onSelect: () => emit('shareMcp', 'api', props.node.id, props.node.name) }
+    ], [
         { label: '重新命名', icon: 'i-lucide-pencil', onSelect: () => emit('startRename', props.node) },
         { label: '刪除', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => emit('deleteApi', props.node.id) }
     ]]
@@ -123,6 +129,7 @@ const menuItems = computed(() => {
                 @update-rename-value="(v) => emit('updateRenameValue', v)"
                 @delete-folder="(id) => emit('deleteFolder', id)"
                 @delete-api="(id) => emit('deleteApi', id)"
+                @share-mcp="(scope, id, name) => emit('shareMcp', scope, id, name)"
             />
         </template>
     </div>

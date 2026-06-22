@@ -14,6 +14,7 @@ const emit = defineEmits<{
     renameApi: [id: string, name: string]
     deleteFolder: [id: string]
     deleteApi: [id: string]
+    shareMcp: [scope: 'folder' | 'api', id: string, name: string]
 }>()
 
 type Node =
@@ -117,6 +118,7 @@ const commitRename = (n: Node) => {
                 @update-rename-value="(v) => renameValue = v"
                 @delete-folder="(id) => emit('deleteFolder', id)"
                 @delete-api="(id) => emit('deleteApi', id)"
+                @share-mcp="(scope, id, name) => emit('shareMcp', scope, id, name)"
             />
         </div>
     </div>
