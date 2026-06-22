@@ -1,0 +1,4354 @@
+{
+  "info": {
+    "_postman_id": "4b454329-6c12-4a20-9042-6b515b428375",
+    "name": "Dachshund",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19775651",
+    "_collection_link": "https://go.postman.co/collection/19775651-4b454329-6c12-4a20-9042-6b515b428375?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Public API",
+      "item": [
+        {
+          "name": "single_page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/api/single_page?id=test1&lang=zh-TW",
+              "host": [
+                "{{apiUrl}}"
+              ],
+              "path": [
+                "api",
+                "single_page"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "test1"
+                },
+                {
+                  "key": "lang",
+                  "value": "zh-TW"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "collection_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/collection_list?id=umaytheater_events&limit=10&page=1&lang=zh-TW&sorting=article.info.date_created:-1&category_event_category=6a0c3e9064a8842b4812f0ca,6a0c3e9f64a8842b4812f0cc&category_event_venue=6a0c3f1964a8842b4812f0d2",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "collection_list"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "umaytheater_events"
+                },
+                {
+                  "key": "fields",
+                  "value": "article.block1.name",
+                  "disabled": true
+                },
+                {
+                  "key": "title",
+                  "value": "or",
+                  "description": "標題",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "lang",
+                  "value": "zh-TW",
+                  "description": "語言"
+                },
+                {
+                  "key": "sorting",
+                  "value": "article.info.date_created:-1",
+                  "description": "排序條件（欄位:方向）"
+                },
+                {
+                  "key": "category_event_category",
+                  "value": "6a0c3e9064a8842b4812f0ca,6a0c3e9f64a8842b4812f0cc",
+                  "description": "要取得的分類.ID，多個用「,」分隔（id1,id2,id3）"
+                },
+                {
+                  "key": "category_event_venue",
+                  "value": "6a0c3f1964a8842b4812f0d2",
+                  "description": "要取得的分類.ID，多個用「,」分隔（id1,id2,id3）",
+                  "type": "text"
+                },
+                {
+                  "key": "dataIds",
+                  "value": "69df083edba629cc1a227878,69f19b86c26ed652f83d5061",
+                  "description": "Data Id 陣列用逗號分開",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "aside.post_status.date_created:2026-01-28",
+                  "description": "指定是其欄位（欄位名稱:日期）",
+                  "disabled": true
+                },
+                {
+                  "key": "endDate",
+                  "value": "aside.post_status.date_created:2026-04-15",
+                  "description": "指定是其欄位（欄位名稱:日期）",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "6a0c3e9064a8842b4812f0ca,6a0c3ec064a8842b4812f0cf",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "collection_data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/collection_data/?collectionId=order&dataId=6979e27b63a90c781208f9ce&slug=zxc&lang=zh-TW",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "collection_data",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "collectionId",
+                  "value": "order"
+                },
+                {
+                  "key": "dataId",
+                  "value": "6979e27b63a90c781208f9ce"
+                },
+                {
+                  "key": "slug",
+                  "value": "zxc"
+                },
+                {
+                  "key": "lang",
+                  "value": "zh-TW"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "category_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/category_list?categoryId=AAA&related=order&lang=zh-TW",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "category_list"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "AAA"
+                },
+                {
+                  "key": "related",
+                  "value": "order"
+                },
+                {
+                  "key": "lang",
+                  "value": "zh-TW"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sned_mail_test",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "receiver",
+                  "value": "hi@e-s.tw",
+                  "type": "text",
+                  "uuid": "4395269a-fa96-474d-927a-d5a406c69752"
+                },
+                {
+                  "key": "receiver",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "21a7d460-27c5-445a-9b0b-5489bc30d771",
+                  "disabled": true
+                },
+                {
+                  "key": "receiver",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "e8f61278-dbad-499f-9bde-c9e46bb074c3",
+                  "disabled": true
+                },
+                {
+                  "key": "receiver",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "99980cdd-1bb4-463a-92b1-e3978fad4dee",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:9453/api/send_email_test",
+              "host": [
+                "localhost"
+              ],
+              "port": "9453",
+              "path": [
+                "api",
+                "send_email_test"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "send_contact_form",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "receiver",
+                  "value": "tommyliu722@gmail.com",
+                  "type": "text",
+                  "uuid": "0961c889-dd02-4d24-96a7-ef9cab645d57"
+                },
+                {
+                  "key": "payload",
+                  "value": "{\"tag\":\"\",\"form\":{\"名稱\":\"小邱\",\"公司行號\":\"ABC公司\",\"E-mail\":\"test@abc.com\"}}",
+                  "type": "text",
+                  "uuid": "40cedc94-e936-4a74-b01d-2e0c1104fc0f"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "uuid": "6824130d-ae9e-4951-b563-ae51f4910701",
+                  "src": "/Users/tommyliu/Downloads/face.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:9453/api/send_contact_form",
+              "host": [
+                "localhost"
+              ],
+              "port": "9453",
+              "path": [
+                "api",
+                "send_contact_form"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "general_settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9453/api/system_config",
+              "host": [
+                "localhost"
+              ],
+              "port": "9453",
+              "path": [
+                "api",
+                "system_config"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "media",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:9453/api/{{FilePath}}",
+              "host": [
+                "localhost"
+              ],
+              "port": "9453",
+              "path": [
+                "api",
+                "{{FilePath}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verify_member_email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"tommyliu722@hotmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/verify_member_email",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "verify_member_email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "token",
+                  "value": "31a7027f5545ab6a631572501303c20227c0da9d2a629cc0c49f26e6de49baf0",
+                  "type": "text",
+                  "uuid": "e4fe135f-5eb4-4b0e-82d1-64e0a63c3eb1"
+                },
+                {
+                  "key": "username",
+                  "value": "username",
+                  "type": "text",
+                  "uuid": "e4a81a3a-08c6-4532-8f18-e4302803b1dc"
+                },
+                {
+                  "key": "password",
+                  "value": "aB77099890bbcc@",
+                  "type": "text",
+                  "uuid": "8484fdc4-1b96-4b82-854c-18f2bed9f1a9"
+                },
+                {
+                  "key": "password_confirm",
+                  "value": "aB77099890bbcc@",
+                  "type": "text",
+                  "uuid": "42a67725-4d83-4946-93e0-80b069fa4cb7"
+                },
+                {
+                  "key": "birthday",
+                  "value": "1988-01-06",
+                  "type": "text",
+                  "uuid": "d8b409e6-2737-43a1-9313-148aa71fe933"
+                },
+                {
+                  "key": "phone",
+                  "value": "987654321",
+                  "type": "text",
+                  "uuid": "1070c8d5-2cb6-4eaa-ab7f-06ab1196705b"
+                },
+                {
+                  "key": "gender",
+                  "value": "male",
+                  "type": "text",
+                  "uuid": "c4cfd601-57a9-41a2-867e-f40cc3100992"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "uuid": "90f38142-6a37-4762-9b9a-10bfd15758e5",
+                  "src": "/Users/tommyliu/Downloads/face.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/api/member_register",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "member_register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.token) {",
+                  "        pm.environment.set(\"memberToken\", jsonData.token);",
+                  "    }",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \n  \"email\": \"tommyliu722@hotmail.com\",\n  \"password\": \"Qwer4321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/member_login",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "member_login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_forget_password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"tommyliu722@hotmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/member_forget_password",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "member_forget_password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_reset_password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"token\":\"7bc90ee21db777a81da4eb67eb5ebe59f79e54ad2d6360f7ca3d711163ac4d84\",\n    \"password\": \"Qwer4321\",\n    \"confirm_password\": \"Qwer4321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/member_reset_password",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "member_reset_password"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin API",
+      "item": [
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "GetUser",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/users/{{UserId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "users",
+                    "{{UserId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetUserList",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/users?page=1&limit=10",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateUser",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"display_name\": \"Laugy\",\n    \"phone\": \"0987654321\",\n    \"intro\": \"AAAAA\",\n    \"email\": \"tommyliu722@gmail.com\",\n    \"role\": \"editor\",\n    \"language\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{apiUrl}}}/dcsn/users/{{UserId}}",
+                  "host": [
+                    "{{apiUrl}}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "users",
+                    "{{UserId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteUsers",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"64daea596ae3330304898e2f\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/users/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "users",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AddUser",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"username\":\"123\",\n    \"display_name\":\"\",\n    \"email\":\"abc\",\n    \"intro\":\"\",\n    \"language\":\"\",\n    \"phone\":\"\",\n    \"role\":\"test\",\n    \"password\":\"1234\",\n    \"password_confirm\": \"1234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/users/create",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "users",
+                    "create"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Change Password",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"old_password\": \"目前密碼\",\n  \"new_password\": \"新密碼\",\n  \"new_password_confirm\": \"新密碼確認\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{apiUrl}}/dcsn/users/{{UserId}}/changepass",
+                  "host": [
+                    "{{apiUrl}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "users",
+                    "{{UserId}}",
+                    "changepass"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Role",
+          "item": [
+            {
+              "name": "GetRoles",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/roles",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "roles"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetRoleData",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/roles/{{RoleId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "roles",
+                    "{{RoleId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AddRole",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"_id\":\"test2\",\n    \"role_name\":\"測試\",\n    \"description\":\"\",\n    \"permissions\": {\n        \"basic\": {\n            \"users\":[\"edit\", \"delete\"],\n            \"roles\":[\"edit\",\"delete\"],\n            \"media\":[\"edit\", \"delete\"]\n        },\n        \"collection\":{\n            \"page\":[\"edit\"],\n            \"news\":[\"edit\"]\n        }\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/roles/create",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "roles",
+                    "create"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateRole",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"role_name\": \"編輯\",\n    \"description\": \"\",\n    \"permissions\": {\n        \"basic\": {\n            \"users\":[\"edit\", \"delete\"],\n            \"roles\":[\"edit\",\"delete\"],\n            \"media\":[\"edit\", \"delete\"]\n        },\n        \"collection\":{\n            \"page\":[\"edit\"],\n            \"news\":[\"edit\"]\n        }\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/roles/{{RoleId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "roles",
+                    "{{RoleId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteRole",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "role",
+                      "value": "King",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "localhost:9453/roles",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "roles"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Media",
+          "item": [
+            {
+              "name": "GetMediaList",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/media?page=1&limit=20&name=華山",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "media"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "start",
+                      "value": "2023-08-01",
+                      "description": "查詢起始日期",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end",
+                      "value": "2023-09-01",
+                      "description": "查詢結束日期",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tags",
+                      "value": "",
+                      "description": "標籤字串用逗號區分",
+                      "disabled": true
+                    },
+                    {
+                      "key": "name",
+                      "value": "華山",
+                      "description": "檔案名包含字串"
+                    }
+                  ]
+                },
+                "description": "## Endpoint Description\n\nThis endpoint retrieves a paginated list of media items from the server. It allows the user to specify the page number and the number of items per page through query parameters.\n\n### Request\n\n- **Method:** GET\n    \n- **URL:** `http://localhost:9453/dcsn/media`\n    \n\n#### Query Parameters\n\n- **page** (integer): The page number to retrieve. This parameter is essential for pagination.\n    \n- **limit** (integer): The number of media items to return per page. This parameter controls the size of the response.\n    \n\n### Response Structure\n\nThe response will contain a JSON object that includes the following fields:\n\n- **data** (array): An array of media items, each containing details such as title, description, and media type.\n    \n- **total** (integer): The total number of media items available across all pages.\n    \n- **page** (integer): The current page number.\n    \n- **limit** (integer): The number of items per page.\n    \n\n### Example Response\n\n``` json\n{\n  \"data\": [\n    {\n      \"title\": \"Media Title 1\",\n      \"description\": \"Description of media item 1\",\n      \"type\": \"image\"\n    },\n    {\n      \"title\": \"Media Title 2\",\n      \"description\": \"Description of media item 2\",\n      \"type\": \"video\"\n    }\n  ],\n  \"total\": 100,\n  \"page\": 1,\n  \"limit\": 20\n}\n\n ```\n\nThis structure allows clients to easily navigate through the media items while providing essential metadata about the total available items and pagination."
+              },
+              "response": []
+            },
+            {
+              "name": "GetMediaInfo",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/media?id=Baby_Face.jpeg",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "media"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": "Baby_Face.jpeg"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UploadMedia",
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "description": "file list arry",
+                      "src": "/Users/tommyliu/Downloads/2sm.webp"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/media/upload",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "media",
+                    "upload"
+                  ]
+                },
+                "description": "## UploadMedia\n\nUploads one or more media files to FTP storage. On success, the server returns a confirmation message along with metadata for each uploaded file.\n\n---\n\n### Authentication\n\nThis request requires a valid JWT token. Set the `{{jwtToken}}` environment variable before sending.\n\n---\n\n### Request\n\n**Method:** `POST`  \n**URL:** `{{host}}/dcsn/media/upload`\n\n#### Body — `multipart/form-data`\n\n| Key  | Type | Description          |\n|------|------|----------------------|\n| file | File | File(s) to upload (array of files supported) |\n\n---\n\n### Response\n\n**Status:** `200 OK`\n\n```json\n{\n  \"message\": \"File uploaded to FTP successfully!\",\n  \"metaList\": [\n    {\n      \"_id\": \"2sm.webp\",\n      \"alt\": \"\",\n      \"dimensions\": \"320x235\",\n      \"ext\": \".webp\",\n      \"name\": \"2sm\",\n      \"path\": \"https://taf-13-ftp.e-s.tw/2sm.webp\",\n      \"size\": 22308,\n      \"thumbnail_path\": \"https://taf-13-ftp.e-s.tw/thumbnails/2sm.jpg\",\n      \"upload_time\": \"2026-05-26T10:19:39.066Z\",\n      \"upload_user\": \"developer\"\n    }\n  ]\n}\n```\n\n#### Response Fields\n\n| Field | Type | Description |\n|---|---|---|\n| `message` | string | Human-readable confirmation of the upload result |\n| `metaList` | array | List of metadata objects for each uploaded file |\n| `metaList[]._id` | string | Filename used as the unique identifier on the FTP server |\n| `metaList[].alt` | string | Alt text for the media (may be empty) |\n| `metaList[].dimensions` | string | Image dimensions in `WxH` format |\n| `metaList[].ext` | string | File extension (e.g. `.webp`, `.jpg`) |\n| `metaList[].name` | string | Base filename without extension |\n| `metaList[].path` | string | Public URL of the uploaded file on the FTP server |\n| `metaList[].size` | number | File size in bytes |\n| `metaList[].thumbnail_path` | string | Public URL of the auto-generated thumbnail |\n| `metaList[].upload_time` | string | ISO 8601 timestamp of when the file was uploaded |\n| `metaList[].upload_user` | string | Username of the uploader |"
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateMediaMeta",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"abc\",\n    \"alt\": \"test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/media?id=Baby_Face.jpeg",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "media"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": "Baby_Face.jpeg"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteMedia",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"Baby_Face.jpeg\",\n    \"face.png\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/media",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "media"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UploadMediaFTP",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "description": "file list arry",
+                      "src": [
+                        "/Users/tommyliu/Downloads/bbface.png",
+                        "/Users/tommyliu/Downloads/IMG_6205.JPG"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/upload-to-ftp",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "upload-to-ftp"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteMediaFTP",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"20220530-4_2.jpg\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/media/delete-from-ftp",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "media",
+                    "delete-from-ftp"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Media Tags",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/media/tags",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "media",
+                    "tags"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Media Tag",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "tagId",
+                      "value": "測試Tag",
+                      "type": "text",
+                      "uuid": "dfb0a156-9655-43fd-abcb-d78d75490127"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/media/tag",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "media",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Media Tag",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "tagId",
+                      "value": "測試Tag",
+                      "type": "text",
+                      "uuid": "f00671bf-0fb4-4207-9085-93cc988aaa9e"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/media/tag",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "media",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Collection",
+          "item": [
+            {
+              "name": "CreateCollectionType",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"schema\": {\n    \"article\": {\n      \"blocks\": [\n        {\n          \"devShow\": false,\n          \"key\": \"default\",\n          \"fields\": [\n            {\n              \"column\": 50,\n              \"type\": \"text\",\n              \"label\": \"名稱\",\n              \"key\": \"title\",\n              \"value\": \"\",\n              \"helper\": \"\",\n              \"placeholder\": \"請輸入名稱\"\n            },\n            {\n              \"column\": 50,\n              \"type\": \"text\",\n              \"label\": \"網址\",\n              \"key\": \"slug\",\n              \"value\": \"\",\n              \"helper\": \"\",\n              \"placeholder\": \"網址名稱\"\n            }\n          ]\n        },\n        {\n          \"devShow\": true,\n          \"title\": \"新增區塊\",\n          \"key\": \"test1\",\n          \"fields\": [\n            {\n              \"type\": \"text\",\n              \"key\": \"title\",\n              \"label\": \"標題\",\n              \"placeholder\": \"\",\n              \"helper\": \"\",\n              \"validation\": \"\",\n              \"value\": \"\",\n              \"column\": \"100\"\n            },\n            {\n              \"type\": \"flexible\",\n              \"key\": \"flexible1\",\n              \"label\": \"自訂一\",\n              \"min\": null,\n              \"max\": null,\n              \"value\": [],\n              \"column\": 100,\n              \"flexible\": [\n                {\n                  \"fields\": [\n                    {\n                      \"type\": \"text\",\n                      \"key\": \"name\",\n                      \"label\": \"名稱\",\n                      \"placeholder\": \"\",\n                      \"helper\": \"\",\n                      \"validation\": \"\",\n                      \"value\": \"\",\n                      \"column\": 50\n                    },\n                    {\n                      \"type\": \"tel\",\n                      \"key\": \"tel\",\n                      \"label\": \"電話\",\n                      \"placeholder\": \"\",\n                      \"helper\": \"\",\n                      \"validation\": \"\",\n                      \"value\": \"\",\n                      \"column\": 50\n                    },\n                    {\n                      \"type\": \"flexible\",\n                      \"key\": \"flexible1-1\",\n                      \"label\": \"自訂一之一\",\n                      \"min\": null,\n                      \"max\": null,\n                      \"value\": [],\n                      \"column\": 100,\n                      \"flexible\": [\n                        {\n                          \"fields\": [\n                            {\n                              \"type\": \"textarea\",\n                              \"key\": \"content\",\n                              \"label\": \"內容\",\n                              \"placeholder\": \"\",\n                              \"helper\": \"\",\n                              \"validation\": \"\",\n                              \"value\": \"\",\n                              \"column\": \"100\"\n                            }\n                          ],\n                          \"title\": \"威猛棒棒版型\"\n                        }\n                      ]\n                    },\n                    {\n                      \"type\": \"flexible\",\n                      \"key\": \"flexible1-2\",\n                      \"label\": \"自訂一之二\",\n                      \"min\": null,\n                      \"max\": null,\n                      \"value\": [],\n                      \"column\": 100,\n                      \"flexible\": [\n                        {\n                          \"fields\": [\n                            {\n                              \"type\": \"wysiwyg\",\n                              \"key\": \"content\",\n                              \"label\": \"內容\",\n                              \"placeholder\": \"\",\n                              \"column\": 100\n                            }\n                          ],\n                          \"title\": \"威猛乖乖版型\"\n                        }\n                      ]\n                    }\n                  ],\n                  \"title\": \"威猛版型\"\n                }\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    \"aside\": {\n      \"blocks\": [\n        {\n          \"devShow\": true,\n          \"title\": \"COLLECTION 設定\",\n          \"key\": \"post_meta\",\n          \"fields\": [\n            {\n              \"type\": \"text\",\n              \"label\": \"id\",\n              \"key\": \"id\",\n              \"value\": \"\",\n              \"placeholder\": \"請輸入ID\",\n              \"validation\": \"required\",\n              \"disabled\": true\n            },\n            {\n              \"type\": \"text\",\n              \"label\": \"名稱\",\n              \"key\": \"name\",\n              \"value\": \"\",\n              \"placeholder\": \"請輸入名稱\",\n              \"validation\": \"required\"\n            },\n            {\n              \"type\": \"text\",\n              \"label\": \"顯示 ICON\",\n              \"key\": \"icon\",\n              \"value\": \"\",\n              \"placeholder\": \"\",\n              \"helper\": \"Icon 名稱請參考 https://e-s.tw\"\n            }\n          ]\n        },\n        {\n          \"devShow\": false,\n          \"title\": \"狀態設定\",\n          \"key\": \"post_status\",\n          \"fields\": [\n            {\n              \"type\": \"dropdown\",\n              \"title\": \"發佈狀態\",\n              \"key\": \"status\",\n              \"value\": \"\",\n              \"options\": [\n                { \"label\": \"已發佈\", \"value\": \"published\" },\n                { \"label\": \"草稿\", \"value\": \"draft\" },\n                { \"label\": \"垃圾\", \"value\": \"trash\" }\n              ]\n            },\n            {\n              \"key\": \"date_created\",\n              \"type\": \"date\",\n              \"value\": \"\",\n              \"range\": false,\n              \"placeholder\": \"請選擇發佈日期\"\n            },\n            {\n              \"type\": \"dropdown\",\n              \"key\": \"author\",\n              \"title\": \"作者\",\n              \"options\": [],\n              \"value\": \"\"\n            }\n          ]\n        },\n        {\n          \"devShow\": false,\n          \"key\": \"seo\",\n          \"title\": \"SEO 設定\",\n          \"fields\": [\n            {\n              \"type\": \"text\",\n              \"label\": \"標題\",\n              \"key\": \"og_title\",\n              \"value\": \"\",\n              \"helper\": \"\",\n              \"placeholder\": \"請輸入標題\"\n            },\n            {\n              \"type\": \"textarea\",\n              \"label\": \"描述\",\n              \"key\": \"og_description\",\n              \"value\": \"\",\n              \"helper\": \"建議字數不超過150\",\n              \"placeholder\": \"請輸入描述\"\n            },\n            {\n              \"type\": \"media\",\n              \"label\": \"社群分享圖片\",\n              \"key\": \"og_image\",\n              \"min\": 1,\n              \"max\": 1,\n              \"options\": [],\n              \"value\": []\n            }\n          ]\n        }\n      ]\n    }\n  },\n  \"meta\": { \"id\": \"post\", \"name\": \"文章\", \"icon\": \"aaa\" }\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/schema/{{ContentType}}/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "{{ContentType}}",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetCollectionType",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/schema/collection/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "schema",
+                    "collection",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateCollectionType",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"meta\":{\"name\": \"頁面\", \"icon\": \"aaa\"},\n    \"schema\":{\n        \"article\": {\n            \"blocks\": [\n                {\n                    \"description\": \"這裡是區塊描述介紹\",\n                    \"fields\": [\n                        {\n                            \"column\": \"50\",\n                            \"helper\": \"這裡是欄位描述介紹\",\n                            \"key\": \"title\",\n                            \"label\": \"內容標題\",\n                            \"type\": \"text\",\n                            \"validation\": \"required\",\n                            \"value\": \"Page的預設頁面\"\n                        },\n                        {\n                            \"column\": \"50\",\n                            \"key\": \"slug\",\n                            \"label\": \"網址顯示\",\n                            \"type\": \"text\",\n                            \"validation\": \"required\",\n                            \"value\": \"an article titled\"\n                        }\n                    ],\n                    \"title\": \"基本設定\"\n                },\n                {\n                    \"fields\": [\n                        {\n                            \"column\": \"50\",\n                            \"helper\": \"這裡是欄位描述介紹\",\n                            \"key\": \"titlec\",\n                            \"label\": \"內容標題\",\n                            \"type\": \"text\",\n                            \"value\": \"asdf\"\n                        },\n                        {\n                            \"column\": \"50\",\n                            \"key\": \"email\",\n                            \"label\": \"Email\",\n                            \"type\": \"email\",\n                            \"validation\": \"required\"\n                        },\n                        {\n                            \"column\": \"full\",\n                            \"key\": \"content\",\n                            \"label\": \"特效區塊短描述\",\n                            \"placeholder\": \"特效區塊短描述\",\n                            \"type\": \"textarea\"\n                        },\n                        {\n                            \"column\": \"50\",\n                            \"key\": \"wathnumb\",\n                            \"label\": \"數量\",\n                            \"type\": \"number\",\n                            \"value\": 30\n                        },\n                        {\n                            \"accept\": \".mp4,.jpg\",\n                            \"column\": \"50\",\n                            \"key\": \"video_file\",\n                            \"label\": \"影片上傳\",\n                            \"type\": \"file\"\n                        }\n                    ],\n                    \"title\": \"客製化欄位\"\n                }\n            ]\n        },\n        \"aside\": {\n            \"blocks\": [\n                {\n                    \"fields\": [\n                        {\n                            \"key\": \"date_created\",\n                            \"label\": \"建立日期\",\n                            \"placeholder\": \"建議 120 字以內\",\n                            \"type\": \"date\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"content_status\",\n                            \"options\": [\n                                {\n                                    \"label\": \"草稿\",\n                                    \"value\": \"draft\"\n                                },\n                                {\n                                    \"label\": \"已發佈\",\n                                    \"value\": \"publish\"\n                                }\n                            ],\n                            \"title\": \"狀態\",\n                            \"type\": \"dropdown\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"user\",\n                            \"options\": [\n                                {\n                                    \"label\": \"管理員 - Eason Chiu\",\n                                    \"value\": \"1\"\n                                },\n                                {\n                                    \"label\": \"編輯 - Ingia Wu\",\n                                    \"value\": \"2\"\n                                },\n                                {\n                                    \"label\": \"工程師 - Tommy\",\n                                    \"value\": \"3\"\n                                }\n                            ],\n                            \"placeholder\": \"建議 120 字以內\",\n                            \"title\": \"使用者\",\n                            \"type\": \"dropdown\",\n                            \"value\": \"\"\n                        }\n                    ],\n                    \"title\": \"內容狀態\"\n                },\n                {\n                    \"fields\": [\n                        {\n                            \"key\": \"meta_description\",\n                            \"label\": \"SEO描述\",\n                            \"placeholder\": \"建議 120 字以內\",\n                            \"type\": \"textarea\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"og_title\",\n                            \"label\": \"\",\n                            \"placeholder\": \"\",\n                            \"type\": \"text\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"og_description\",\n                            \"label\": \"社群分享描述\",\n                            \"placeholder\": \"\",\n                            \"type\": \"textarea\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"og_image\",\n                            \"label\": \"社群分享圖片\",\n                            \"placeholder\": \"\",\n                            \"type\": \"file\",\n                            \"value\": \"\"\n                        }\n                    ],\n                    \"title\": \"SEO 設定\"\n                }\n            ]\n        }\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/schema/collection/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "schema",
+                    "collection",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteCollectionType",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/schema/collection/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "schema",
+                    "collection",
+                    "{{ContentId}}"
+                  ]
+                },
+                "description": "此功能僅提供developer能用"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "CollectionData",
+          "item": [
+            {
+              "name": "GetCollectionDataList",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/collection/{{CollectionId}}?page=1&limit=30&category=6a0426301384066c91cae851&lang=zh-TW",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "30"
+                    },
+                    {
+                      "key": "title",
+                      "value": "",
+                      "description": "標題包含字串",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "6a0426301384066c91cae851",
+                      "description": "要取得的分類ID]，多個用「,」分隔(id1,id2,id3）"
+                    },
+                    {
+                      "key": "start",
+                      "value": "2023-08-01",
+                      "description": "查詢日期起始",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end",
+                      "value": "2023-09-01",
+                      "description": "查詢日期結尾",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sorting",
+                      "value": "aside.post_status.date_created:1",
+                      "description": "排序條件（欄位:方向）",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "mainfields",
+                      "value": "block2.email,block2.tel",
+                      "description": "需回傳的主欄位，用逗點分隔（block1.email,block1.tel）",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sidefields",
+                      "value": "post_status.author,post_status.date_created",
+                      "description": "需回傳的副欄位，用逗點分隔（post_status.author,post_status.date_created）",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "draft",
+                      "description": "狀態：published(已發佈)、draft(草稿)、hidden(隱藏)",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    },
+                    {
+                      "key": "",
+                      "value": "",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetCollectionData",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/collection/{{CollectionId}}/{{CollectionDataId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}",
+                    "{{CollectionDataId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "CreateCollectionData",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"article\": [\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"title\",\n          \"label\": \"名稱\",\n          \"placeholder\": \"請輸入名稱\",\n          \"type\": \"text\",\n          \"value\": \"\"\n        },\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"slug\",\n          \"label\": \"網址\",\n          \"placeholder\": \"網址名稱\",\n          \"type\": \"text\",\n          \"value\": \"\"\n        }\n      ],\n      \"key\": \"default\"\n    },\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"name\",\n          \"label\": \"名稱\",\n          \"placeholder\": \"\",\n          \"type\": \"text\",\n          \"validation\": \"\",\n          \"value\": \"Test\"\n        },\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"qty\",\n          \"label\": \"數量\",\n          \"placeholder\": \"\",\n          \"type\": \"number\",\n          \"validation\": \"\",\n          \"value\": 33\n        }\n      ],\n      \"key\": \"block1\",\n      \"title\": \"新增區塊\"\n    },\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"email\",\n          \"label\": \"Email\",\n          \"placeholder\": \"\",\n          \"type\": \"email\",\n          \"validation\": \"\",\n          \"value\": \"test@funga.com\"\n        },\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"tel\",\n          \"label\": \"電話\",\n          \"placeholder\": \"\",\n          \"type\": \"tel\",\n          \"validation\": \"\",\n          \"value\": \"0987654321\"\n        },\n        {\n          \"column\": 100,\n          \"flexible\": [\n            {\n              \"fields\": [\n                {\n                  \"column\": 50,\n                  \"helper\": \"\",\n                  \"key\": \"FUND_ID\",\n                  \"label\": \"名稱\",\n                  \"placeholder\": \"\",\n                  \"type\": \"text\",\n                  \"validation\": \"\",\n                  \"value\": \"\"\n                },\n                {\n                  \"column\": 50,\n                  \"helper\": \"\",\n                  \"key\": \"qty\",\n                  \"label\": \"數量\",\n                  \"placeholder\": \"\",\n                  \"type\": \"number\",\n                  \"validation\": \"\",\n                  \"value\": \"\"\n                },\n                {\n                  \"column\": 100,\n                  \"flexible\": [\n                    {\n                      \"fields\": [\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"PostTitle\",\n                          \"label\": \"文章標題\",\n                          \"placeholder\": \"\",\n                          \"type\": \"text\",\n                          \"validation\": \"\",\n                          \"value\": \"\"\n                        },\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"content\",\n                          \"label\": \"文章內容\",\n                          \"placeholder\": \"\",\n                          \"type\": \"textarea\",\n                          \"validation\": \"\",\n                          \"value\": \"\"\n                        }\n                      ],\n                      \"key\": \"TestFlex2\",\n                      \"title\": \"測試版型中版型\"\n                    }\n                  ],\n                  \"key\": \"FI2\",\n                  \"label\": \"版型二\",\n                  \"max\": null,\n                  \"min\": null,\n                  \"type\": \"flexible\",\n                  \"value\": []\n                }\n              ],\n              \"key\": \"TestFlex\",\n              \"title\": \"測試版型\"\n            }\n          ],\n          \"key\": \"FI1\",\n          \"label\": \"版型一\",\n          \"max\": 3,\n          \"min\": 1,\n          \"type\": \"flexible\",\n          \"value\": [\n            {\n              \"fields\": [\n                {\n                  \"column\": 50,\n                  \"helper\": \"\",\n                  \"key\": \"FUND_ID\",\n                  \"label\": \"名稱\",\n                  \"placeholder\": \"\",\n                  \"type\": \"text\",\n                  \"validation\": \"\",\n                  \"value\": \"烏拉拉\"\n                },\n                {\n                  \"column\": 50,\n                  \"helper\": \"\",\n                  \"key\": \"qty\",\n                  \"label\": \"數量\",\n                  \"placeholder\": \"\",\n                  \"type\": \"number\",\n                  \"validation\": \"\",\n                  \"value\": 123\n                },\n                {\n                  \"column\": 100,\n                  \"flexible\": [\n                    {\n                      \"fields\": [\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"PostTitle\",\n                          \"label\": \"文章標題\",\n                          \"placeholder\": \"\",\n                          \"type\": \"text\",\n                          \"validation\": \"\",\n                          \"value\": \"\"\n                        },\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"content\",\n                          \"label\": \"文章內容\",\n                          \"placeholder\": \"\",\n                          \"type\": \"textarea\",\n                          \"validation\": \"\",\n                          \"value\": \"\"\n                        }\n                      ],\n                      \"key\": \"TestFlex2\",\n                      \"title\": \"測試版型中版型\"\n                    }\n                  ],\n                  \"key\": \"FI2\",\n                  \"label\": \"版型二\",\n                  \"max\": null,\n                  \"min\": null,\n                  \"type\": \"flexible\",\n                  \"value\": [\n                    {\n                      \"fields\": [\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"PostTitle\",\n                          \"label\": \"文章標題\",\n                          \"placeholder\": \"\",\n                          \"type\": \"text\",\n                          \"validation\": \"\",\n                          \"value\": \"標題33123\"\n                        },\n                        {\n                          \"column\": 50,\n                          \"helper\": \"\",\n                          \"key\": \"content\",\n                          \"label\": \"文章內容\",\n                          \"placeholder\": \"\",\n                          \"type\": \"textarea\",\n                          \"validation\": \"\",\n                          \"value\": \"12312312312313221312323132112\"\n                        }\n                      ],\n                      \"key\": \"TestFlex2\",\n                      \"title\": \"測試版型中版型\"\n                    }\n                  ]\n                }\n              ],\n              \"key\": \"TestFlex\",\n              \"title\": \"測試版型\"\n            }\n          ]\n        }\n      ],\n      \"key\": \"block1\",\n      \"title\": \"新增區塊\"\n    }\n  ],\n  \"aside\": [\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"key\": \"id\",\n          \"label\": \"id\",\n          \"placeholder\": \"請輸入ID\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"order\"\n        },\n        {\n          \"key\": \"name\",\n          \"label\": \"名稱\",\n          \"placeholder\": \"請輸入名稱\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"訂單\"\n        },\n        {\n          \"helper\": \"Icon 名稱請參考 https://e-s.tw\",\n          \"key\": \"icon\",\n          \"label\": \"顯示 ICON\",\n          \"placeholder\": \"\",\n          \"type\": \"text\",\n          \"value\": \"\"\n        }\n      ],\n      \"key\": \"post_meta\",\n      \"title\": \"基本設定\"\n    },\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"key\": \"status\",\n          \"label\": \"發佈狀態\",\n          \"options\": [\n            { \"label\": \"已發佈\", \"value\": \"published\" },\n            { \"label\": \"草稿\", \"value\": \"draft\" },\n            { \"label\": \"垃圾\", \"value\": \"trash\" }\n          ],\n          \"type\": \"dropdown\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"date_created\",\n          \"label\": \"發佈日期\",\n          \"placeholder\": \"請選擇發佈日期\",\n          \"range\": false,\n          \"type\": \"date\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"author\",\n          \"label\": \"作者\",\n          \"options\": [],\n          \"type\": \"dropdown\",\n          \"value\": \"\"\n        }\n      ],\n      \"key\": \"post_status\",\n      \"title\": \"狀態設定\"\n    },\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"helper\": \"\",\n          \"key\": \"og_title\",\n          \"label\": \"標題\",\n          \"placeholder\": \"請輸入標題\",\n          \"type\": \"text\",\n          \"value\": \"\"\n        },\n        {\n          \"helper\": \"建議字數不超過150\",\n          \"key\": \"og_description\",\n          \"label\": \"描述\",\n          \"placeholder\": \"請輸入描述\",\n          \"type\": \"textarea\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"og_image\",\n          \"label\": \"社群分享圖片\",\n          \"max\": 1,\n          \"min\": 1,\n          \"options\": [],\n          \"type\": \"media\",\n          \"value\": []\n        }\n      ],\n      \"key\": \"seo\",\n      \"title\": \"SEO 設定\"\n    }\n  ],\n  \"language_relation\":{\n    \"en-US\":\"\",\n    \"zh-TW\":\"\"\n  }\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/collection/{{CollectionId}}/create?lang=zh-TW",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}",
+                    "create"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateCollectionData",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"article\": [\n        {\n            \"devShow\": false,\n            \"fields\": [\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"title\",\n                    \"label\": \"標題\",\n                    \"placeholder\": \"請輸入標題\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"123\"\n                },\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"slug\",\n                    \"label\": \"網址\",\n                    \"placeholder\": \"網址名稱\",\n                    \"prefix\": \"https://test.com/\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"\"\n                }\n            ],\n            \"key\": \"default\"\n        },\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"name\",\n                    \"label\": \"名稱\",\n                    \"placeholder\": \"\",\n                    \"type\": \"text\",\n                    \"validation\": \"\",\n                    \"value\": \"\"\n                },\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"qty\",\n                    \"label\": \"數量\",\n                    \"placeholder\": \"\",\n                    \"type\": \"number\",\n                    \"validation\": \"\",\n                    \"value\": \"\"\n                }\n            ],\n            \"key\": \"block1\",\n            \"title\": \"區塊1\"\n        }\n    ],\n    \"aside\": [\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"disabled\": true,\n                    \"key\": \"id\",\n                    \"label\": \"id\",\n                    \"placeholder\": \"請輸入ID\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"order\"\n                },\n                {\n                    \"key\": \"name\",\n                    \"label\": \"名稱\",\n                    \"placeholder\": \"請輸入名稱\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"訂單\"\n                },\n                {\n                    \"helper\": \"範例 https://test.com/works/\\n[Slug 在前端會自動帶入] \",\n                    \"key\": \"prefix\",\n                    \"label\": \"網址前綴\",\n                    \"placeholder\": \"請輸入網址前綴\",\n                    \"type\": \"url\",\n                    \"validation\": \"required\",\n                    \"value\": \"https://test.com/\"\n                }\n            ],\n            \"key\": \"post_meta\",\n            \"title\": \"基本設定\"\n        },\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"key\": \"icon\",\n                    \"label\": \"ICON\",\n                    \"type\": \"icon\",\n                    \"value\": \"store\"\n                }\n            ],\n            \"key\": \"icon\",\n            \"title\": \"ICON 設定\"\n        },\n        {\n            \"devShow\": false,\n            \"fields\": [\n                {\n                    \"key\": \"status\",\n                    \"label\": \"發佈狀態\",\n                    \"options\": [\n                        {\n                            \"label\": \"已發佈\",\n                            \"value\": \"published\"\n                        },\n                        {\n                            \"label\": \"草稿\",\n                            \"value\": \"draft\"\n                        },\n                        {\n                            \"label\": \"垃圾\",\n                            \"value\": \"trash\"\n                        }\n                    ],\n                    \"type\": \"dropdown\",\n                    \"value\": \"\"\n                },\n                {\n                    \"key\": \"date_created\",\n                    \"label\": \"發佈日期\",\n                    \"placeholder\": \"請選擇發佈日期\",\n                    \"range\": false,\n                    \"type\": \"date\",\n                    \"value\": \"\"\n                },\n                {\n                    \"key\": \"author\",\n                    \"label\": \"作者\",\n                    \"options\": [],\n                    \"type\": \"dropdown\",\n                    \"value\": \"\"\n                }\n            ],\n            \"key\": \"post_status\",\n            \"title\": \"狀態設定\"\n        },\n        {\n            \"devShow\": false,\n            \"fields\": [\n                {\n                    \"helper\": \"\",\n                    \"key\": \"og_title\",\n                    \"label\": \"標題\",\n                    \"placeholder\": \"請輸入標題\",\n                    \"type\": \"text\",\n                    \"value\": \"\"\n                },\n                {\n                    \"helper\": \"建議字數不超過150\",\n                    \"key\": \"og_description\",\n                    \"label\": \"描述\",\n                    \"placeholder\": \"請輸入描述\",\n                    \"type\": \"textarea\",\n                    \"value\": \"\"\n                },\n                {\n                    \"key\": \"og_image\",\n                    \"label\": \"社群分享圖片\",\n                    \"max\": 1,\n                    \"min\": 1,\n                    \"options\": [],\n                    \"type\": \"media\",\n                    \"value\": []\n                }\n            ],\n            \"key\": \"seo\",\n            \"title\": \"SEO 設定\"\n        }\n    ],\n    \"language\": \"zh-TW\",\n    \"language_relation\": {\n        \"en-US\": \"69785e52738356c65ec90b3f\"\n    },\n    \"visible\":true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/collection/{{CollectionId}}/{{CollectionDataId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}",
+                    "{{CollectionDataId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteCollectionData",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"65015997bb41934d886cbd4e\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/collection/{{CollectionId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteCollectionDataDraft",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/collection/{{CollectionId}}/{{CollectionDataId}}/draft",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}",
+                    "{{CollectionDataId}}",
+                    "draft"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Set Content Visible",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/collection/{{CollectionId}}/{{CollectionDataId}}/visible?visible=true",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "collection",
+                    "{{CollectionId}}",
+                    "{{CollectionDataId}}",
+                    "visible"
+                  ],
+                  "query": [
+                    {
+                      "key": "visible",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "SinglePage",
+          "item": [
+            {
+              "name": "CreateSingleType",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"meta\":{\"name\": \"測試\", \"icon\": \"aaa\"},\n    \"schema\":{\n        \"article\": {\n            \"blocks\": [\n                {\n                    \"fields\": [\n                        {\n                            \"column\": 50,\n                            \"helper\": \"\",\n                            \"key\": \"title\",\n                            \"label\": \"欄位標題\",\n                            \"placeholder\": \"\",\n                            \"type\": \"text\",\n                            \"validation\": \"\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"column\": 50,\n                            \"helper\": \"\",\n                            \"key\": \"email\",\n                            \"label\": \"欄位標題\",\n                            \"placeholder\": \"\",\n                            \"type\": \"email\",\n                            \"validation\": \"\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"column\": 50,\n                            \"helper\": \"\",\n                            \"key\": \"content\",\n                            \"label\": \"欄位標題\",\n                            \"placeholder\": \"\",\n                            \"type\": \"textarea\",\n                            \"validation\": \"\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"column\": 100,\n                            \"helper\": \"\",\n                            \"key\": \"phone\",\n                            \"label\": \"欄位標題\",\n                            \"placeholder\": \"\",\n                            \"type\": \"number\",\n                            \"validation\": \"\",\n                            \"value\": \"\"\n                        }\n                    ],\n                    \"title\": \"客製化欄位\"\n                }\n            ]\n        },\n        \"aside\": {\n            \"blocks\": [\n                {\n                    \"fields\": [\n                        {\n                            \"key\": \"id\",\n                            \"label\": \"ID\",\n                            \"type\": \"text\",\n                            \"value\": \"test\"\n                        },\n                        {\n                            \"key\": \"name\",\n                            \"label\": \"顯示名稱\",\n                            \"type\": \"text\",\n                            \"value\": \"測試\"\n                        },\n                        {\n                            \"key\": \"icon\",\n                            \"label\": \"顯示Icon\",\n                            \"type\": \"text\",\n                            \"value\": \"123\"\n                        }\n                    ],\n                    \"title\": \"基本設定\"\n                },\n                {\n                    \"fields\": [\n                        {\n                            \"key\": \"tag_id\",\n                            \"label\": \"ID\",\n                            \"type\": \"text\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"tag_name\",\n                            \"label\": \"顯示名稱\",\n                            \"type\": \"text\",\n                            \"value\": \"\"\n                        },\n                        {\n                            \"key\": \"tag_icon\",\n                            \"label\": \"顯示Icon\",\n                            \"type\": \"text\",\n                            \"value\": \"\"\n                        }\n                    ],\n                    \"title\": \"使用標籤\"\n                }\n            ]\n        }\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/schema/single/{{NewContentId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "single",
+                    "{{NewContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get SinglePage Data",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/single/{{SinglePageId}}?lang=zh-TW",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "single",
+                    "{{SinglePageId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post SinglePage Draft",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"article\": [\n        {\n            \"devShow\": false,\n            \"fields\": [\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"title\",\n                    \"label\": \"標題\",\n                    \"placeholder\": \"請輸入標題\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"adsadwdaw\"\n                },\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"slug\",\n                    \"label\": \"網址\",\n                    \"placeholder\": \"網址名稱\",\n                    \"prefix\": \"https://test.com/\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"adsadwdaw\"\n                }\n            ],\n            \"key\": \"default\"\n        },\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"name\",\n                    \"label\": \"名稱\",\n                    \"placeholder\": \"\",\n                    \"type\": \"text\",\n                    \"validation\": \"\",\n                    \"value\": \"wdadwaw\"\n                },\n                {\n                    \"column\": 50,\n                    \"helper\": \"\",\n                    \"key\": \"qty\",\n                    \"label\": \"數量\",\n                    \"placeholder\": \"\",\n                    \"type\": \"number\",\n                    \"validation\": \"\",\n                    \"value\": \"212\"\n                }\n            ],\n            \"key\": \"single2\",\n            \"title\": \"single2\"\n        }\n    ],\n    \"aside\": [\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"disabled\": true,\n                    \"key\": \"id\",\n                    \"label\": \"id\",\n                    \"placeholder\": \"請輸入ID\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"single2\"\n                },\n                {\n                    \"key\": \"name\",\n                    \"label\": \"名稱\",\n                    \"placeholder\": \"請輸入名稱\",\n                    \"type\": \"text\",\n                    \"validation\": \"required\",\n                    \"value\": \"單頁二\"\n                },\n                {\n                    \"helper\": \"範例 https://test.com/works/\\n[Slug 在前端會自動帶入] \",\n                    \"key\": \"prefix\",\n                    \"label\": \"網址前綴\",\n                    \"placeholder\": \"請輸入網址前綴\",\n                    \"type\": \"url\",\n                    \"validation\": \"required\",\n                    \"value\": \"https://test.com/\"\n                }\n            ],\n            \"key\": \"post_meta\",\n            \"title\": \"基本設定\"\n        },\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"key\": \"icon\",\n                    \"label\": \"ICON\",\n                    \"type\": \"icon\",\n                    \"value\": \"\"\n                }\n            ],\n            \"key\": \"icon\",\n            \"title\": \"ICON 設定\"\n        },\n        {\n            \"devShow\": false,\n            \"fields\": [\n                {\n                    \"helper\": \"\",\n                    \"key\": \"og_title\",\n                    \"label\": \"標題\",\n                    \"placeholder\": \"請輸入標題\",\n                    \"type\": \"text\",\n                    \"value\": \"\"\n                },\n                {\n                    \"helper\": \"建議字數不超過150\",\n                    \"key\": \"og_description\",\n                    \"label\": \"描述\",\n                    \"placeholder\": \"請輸入描述\",\n                    \"type\": \"textarea\",\n                    \"value\": \"\"\n                },\n                {\n                    \"key\": \"og_image\",\n                    \"label\": \"社群分享圖片\",\n                    \"max\": 1,\n                    \"min\": 1,\n                    \"options\": [],\n                    \"type\": \"media\",\n                    \"value\": []\n                }\n            ],\n            \"key\": \"seo\",\n            \"title\": \"SEO 設定\"\n        },\n        {\n            \"devShow\": true,\n            \"fields\": [\n                {\n                    \"key\": \"display_fields\",\n                    \"label\": \"\",\n                    \"options\": [\n                        {\n                            \"label\": \"是否隱藏基本欄位\",\n                            \"value\": \"hide_default_fields\"\n                        }\n                    ],\n                    \"type\": \"checkbox\",\n                    \"value\": []\n                }\n            ],\n            \"key\": \"show_default_fields\",\n            \"title\": \"欄位顯示設定\"\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/single/{{SinglePageId}}?lang=zh-TW",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "single",
+                    "{{SinglePageId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete SinglePage Draft",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/single/{{SinglePageId}}?lang=zh-TW",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "single",
+                    "{{SinglePageId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    }
+                  ]
+                },
+                "description": "此功能僅提供developer使用"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Tag",
+          "item": [
+            {
+              "name": "GetTag",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/tag/{{tagId}}/{{tag-related}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "tag",
+                    "{{tagId}}",
+                    "{{tag-related}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SaveTag",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"tags\":[\n        {\"title\":\"aaa\",\n        \"slug\":\"aaa\",\n        \"children\":[\n            {\"title\":\"aaa_a\",\"slug\":\"aaa_a\",\"children\":[]}\n        ]},\n        {\"title\":\"bbb\",\"slug\":\"bbb\",\"children\":[]},\n        {\"title\":\"ccc\",\"slug\":\"ccc\",\"children\":[]}\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/tag/{{tagId}}/{{tag-related}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "tag",
+                    "{{tagId}}",
+                    "{{tag-related}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetAllTags",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/tag/all/{{ContentId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "tag",
+                    "all",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Category",
+          "item": [
+            {
+              "name": "Get Categories Tree",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/category/{{CategoryId}}/{{Related}}/tree?lang=zh-TW",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}",
+                    "tree"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}/{{CategoryDataId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}",
+                    "{{CategoryDataId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"電子產品\",\n  \"slug\": \"electronics\",\n  \"order\": 1,\n  \"customFields\": {\n    \"icon\": \"laptop\",\n    \"description\": \"各類電子產品\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}?lang=zh-TW",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Child Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"iPhone\",\n  \"slug\": \"iPhone\",\n  \"parentId\": \"693938ab8d0b1d35b5b65071\",\n  \"order\": 1,\n  \"customFields\": {\n    \"icon\": \"iPhone\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}?lang=zh-TW",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"智慧型手機\",\n  \"slug\": \"smartphones\",\n  \"order\": 1,\n  \"customFields\": {\n    \"icon\": \"smartphone\",\n    \"featured\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}/{{CategoryDataId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}",
+                    "{{CategoryDataId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}/{{CategoryDataId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}",
+                    "{{CategoryDataId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "force",
+                      "value": "true",
+                      "description": "強制刪除Category跟所有Children",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reorder Category",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"orders\": [\n    { \"id\": \"6758a1b2c3d4e5f6a7b8c9d0\", \"order\": 3 },\n    { \"id\": \"6758a1b2c3d4e5f6a7b8c9d1\", \"order\": 1 },\n    { \"id\": \"6758a1b2c3d4e5f6a7b8c9d2\", \"order\": 2 }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/category/{{CategoryId}}/{{Related}}/reorder?lang=zh-TW",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "category",
+                    "{{CategoryId}}",
+                    "{{Related}}",
+                    "reorder"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh-TW",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Schema",
+          "item": [
+            {
+              "name": "GetSchema",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/schema/{{ContentType}}/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "{{ContentType}}",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PostSchema",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"schema\": {\n        \"article\": {\n            \"blocks\": [\n                {\n                    \"devShow\": false,\n                    \"key\": \"default\",\n                    \"fields\": [\n                        {\n                            \"label\": \"名稱\",\n                            \"key\": \"title\",\n                            \"type\": \"text\",\n                            \"value\": \"\",\n                            \"helper\": \"\",\n                            \"placeholder\": \"請輸入名稱\",\n                            \"column\": 50\n                        },\n                        {\n                            \"label\": \"網址\",\n                            \"key\": \"slug\",\n                            \"type\": \"text\",\n                            \"value\": \"\",\n                            \"helper\": \"\",\n                            \"placeholder\": \"網址名稱\",\n                            \"column\": 50\n                        }\n                    ]\n                },\n                {\n                    \"devShow\": true,\n                    \"title\": \"新增區塊\",\n                    \"fields\": [\n                        {\n                            \"type\": \"text\",\n                            \"key\": \"name\",\n                            \"label\": \"名稱\",\n                            \"placeholder\": \"\",\n                            \"helper\": \"\",\n                            \"validation\": \"\",\n                            \"value\": \"\",\n                            \"column\": 50\n                        },\n                        {\n                            \"type\": \"number\",\n                            \"key\": \"qty\",\n                            \"label\": \"數量\",\n                            \"placeholder\": \"\",\n                            \"helper\": \"\",\n                            \"validation\": \"\",\n                            \"value\": \"\",\n                            \"column\": 50\n                        }\n                    ]\n                }\n            ]\n        },\n        \"aside\": {\n            \"blocks\": [\n                {\n                    \"devShow\": true,\n                    \"title\": \"基本設定\",\n                    \"key\": \"post_meta\",\n                    \"fields\": [\n                        {\n                            \"label\": \"id\",\n                            \"key\": \"id\",\n                            \"type\": \"text\",\n                            \"value\": \"test\",\n                            \"placeholder\": \"請輸入ID\",\n                            \"validation\": \"required\"\n                        },\n                        {\n                            \"label\": \"名稱\",\n                            \"key\": \"name\",\n                            \"type\": \"text\",\n                            \"value\": \"測試\",\n                            \"placeholder\": \"請輸入名稱\",\n                            \"validation\": \"required\"\n                        },\n                        {\n                            \"label\": \"顯示 ICON\",\n                            \"key\": \"icon\",\n                            \"type\": \"text\",\n                            \"value\": \"\",\n                            \"placeholder\": \"\",\n                            \"helper\": \"Icon 名稱請參考 https://e-s.tw\"\n                        }\n                    ]\n                },\n                {\n                    \"devShow\": false,\n                    \"title\": \"狀態設定\",\n                    \"key\": \"post_status\",\n                    \"fields\": [\n                        {\n                            \"label\": \"發佈狀態\",\n                            \"key\": \"status\",\n                            \"type\": \"dropdown\",\n                            \"value\": \"\",\n                            \"options\": [\n                                {\n                                    \"label\": \"已發佈\",\n                                    \"value\": \"published\"\n                                },\n                                {\n                                    \"label\": \"草稿\",\n                                    \"value\": \"draft\"\n                                },\n                                {\n                                    \"label\": \"垃圾\",\n                                    \"value\": \"trash\"\n                                }\n                            ]\n                        },\n                        {\n                            \"label\": \"發佈日期\",\n                            \"key\": \"date_created\",\n                            \"type\": \"date\",\n                            \"value\": \"\",\n                            \"range\": false,\n                            \"placeholder\": \"請選擇發佈日期\"\n                        },\n                        {\n                            \"label\": \"作者\",\n                            \"key\": \"author\",\n                            \"type\": \"dropdown\",\n                            \"options\": [],\n                            \"value\": \"\"\n                        }\n                    ]\n                },\n                {\n                    \"devShow\": false,\n                    \"key\": \"seo\",\n                    \"title\": \"SEO 設定\",\n                    \"fields\": [\n                        {\n                            \"label\": \"標題\",\n                            \"key\": \"og_title\",\n                            \"type\": \"text\",\n                            \"value\": \"\",\n                            \"helper\": \"\",\n                            \"placeholder\": \"請輸入標題\"\n                        },\n                        {\n                            \"label\": \"描述\",\n                            \"key\": \"og_description\",\n                            \"type\": \"textarea\",\n                            \"value\": \"\",\n                            \"helper\": \"建議字數不超過150\",\n                            \"placeholder\": \"請輸入描述\"\n                        },\n                        {\n                            \"label\": \"社群分享圖片\",\n                            \"key\": \"og_image\",\n                            \"type\": \"media\",\n                            \"min\": 1,\n                            \"max\": 1,\n                            \"options\": [],\n                            \"value\": []\n                        }\n                    ]\n                }\n            ]\n        }\n    },\n    \"meta\": {\n        \"id\": \"test\",\n        \"name\": \"測試\",\n        \"icon\": \"\",\n        \"display_fields\": [\n            \"heads_status\",\n            \"heads_author\"\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/schema/{{ContentType}}/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "{{ContentType}}",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteSchema",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/schema/{{ContentType}}/{{ContentId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "{{ContentType}}",
+                    "{{ContentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetTagSchema",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/schema/tag/{{tagId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "schema",
+                    "tag",
+                    "{{tagId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Setting",
+          "item": [
+            {
+              "name": "Get Email Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/email",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "email"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post Email Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"auth_method\": \"plain\",\n    \"mail_protocol\": \"post_smtp\",\n    \"security\": \"smtps\",\n    \"sender_email\": \"system@e-s.tw\",\n    \"smtp_auth_port\": \"\",\n    \"smtp_host\": \"mail.e-s.tw\",\n    \"smtp_password\": \"aB77099890bbcc@\",\n    \"smtp_port\": 465,\n    \"smtp_username\": \"system@e-s.tw\",\n    \"type\": \"other_smtp\"\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/email",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "email"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Website Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/website",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "website"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post Website Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"article\": [\n    {\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"key\": \"type\",\n          \"label\": \"類型\",\n          \"type\": \"dropdown\",\n          \"options\": [{ \"label\": \"Other SMTP\", \"value\": \"other_smtp\" }],\n          \"value\": \"other_smtp\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"mail_protocol\",\n          \"label\": \"郵件程式類型\",\n          \"type\": \"dropdown\",\n          \"options\": [{ \"label\": \"Post SMTP\", \"value\": \"post_smtp\" }],\n          \"value\": \"post_smtp\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"smtp_host\",\n          \"label\": \"外寄郵件伺服器主機名稱\",\n          \"type\": \"text\",\n          \"placeholder\": \"請輸入...\",\n          \"value\": \"mail.e-s.tw\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"smtp_port\",\n          \"label\": \"外寄郵件伺服器通訊埠\",\n          \"type\": \"text\",\n          \"value\": \"465\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"sender_email\",\n          \"label\": \"郵件寄訊的寄件人電子郵件地址\",\n          \"type\": \"text\",\n          \"placeholder\": \"請輸入...\",\n          \"value\": \"system@e-s.tw\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"smtp_auth_port\",\n          \"label\": \"外寄郵件伺服器通訊埠\",\n          \"type\": \"text\",\n          \"placeholder\": \"請輸入...\",\n          \"value\": \"\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"security\",\n          \"label\": \"安全性\",\n          \"type\": \"dropdown\",\n          \"options\": [{ \"label\": \"SMTPS\", \"value\": \"smtps\" }],\n          \"value\": \"smtps\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"auth_method\",\n          \"label\": \"驗證方式\",\n          \"type\": \"dropdown\",\n          \"options\": [{ \"label\": \"Plain\", \"value\": \"plain\" }],\n          \"value\": \"plain\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"smtp_username\",\n          \"label\": \"郵件者名稱\",\n          \"type\": \"text\",\n          \"placeholder\": \"請輸入...\",\n          \"value\": \"system@e-s.tw\"\n        },\n        {\n          \"column\": 50,\n          \"key\": \"smtp_password\",\n          \"label\": \"郵件使用者密碼\",\n          \"type\": \"password\",\n          \"placeholder\": \"請輸入...\",\n          \"value\": \"aB77099890bbcc@\"\n        }\n      ],\n      \"title\": \"帳號設定\",\n      \"key\": \"emailsettings\"\n    }\n  ]\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/website",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "website"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Language Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/language",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "language"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post Language Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"list\": [\n        {\n            \"label\": \"中文\",\n            \"value\": \"zh-TW\"\n        },\n        {\n            \"label\": \"英文\",\n            \"value\": \"en-US\"\n        }\n    ],\n    \"defaultLanguage\": \"zh-TW\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/language",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "language"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get General Settings",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email_verify_uri\":\"\",\n    \"login_redirect_uri\":\"\",\n    \"forget_pass_callback_uri\":\"\",\n    \"register_callback_uri\":\"\",\n    \"token_ttl\":3600,\n    \"oauth_line\":{\n        \"client_id\":\"\",\n        \"client_secret\":\"\"\n    },\n    \"oauth_google\":{\n        \"client_id\":\"\",\n        \"client_secret\":\"\"\n    }\n}"
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/general",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "general"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post General Settings",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/general",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "general"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get System Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/system",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "system"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post System Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"frontend_monitor_uri\":\"\",\n    \"backend_monitor_uri\":\"\",\n    \"frontend_cache_uri\":\"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/system",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "system"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get User Login Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/user_login",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "user_login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post User Login Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"login_expire_hours\": 12,\n    \"trusted_device_expire_days\": 30,\n    \"two_factor_enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/settings/user_login",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "settings",
+                    "user_login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Menu",
+          "item": [
+            {
+              "name": "Get Menu List",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/menulist",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "menulist"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Menu List",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"collection\": {\n        \"title\": \"Collection Type\",\n        \"list\": [\n            {\n                \"id\": \"works\",\n                \"name\": \"works\",\n                \"icon\": \"build\",\n                \"display_fields\": [\n                    {\n                        \"key\": \"aside.category_1.selected\"\n                    },\n                    {\n                        \"key\": \"aside.category_2.selected\"\n                    },\n                    {\n                        \"key\": \"aside.post_status.status\"\n                    },\n                    {\n                        \"key\": \"aside.post_status.author\"\n                    },\n                    {\n                        \"key\": \"aside.post_status.date_created\"\n                    }\n                ],\n                \"related\": null\n            }\n        ]\n    },\n    \"single\": {\n        \"title\": \"Single Type\",\n        \"list\": [\n            {\n                \"id\": \"1\",\n                \"name\": \"1\",\n                \"icon\": \"build\",\n                \"display_fields\": null,\n                \"related\": null\n            },\n            {\n                \"id\": \"group-1765520275286-o86oklqly\",\n                \"name\": \"未命名群組\",\n                \"type\": \"group\",\n                \"list\": [\n                    {\n                        \"id\": \"2\",\n                        \"name\": \"2\",\n                        \"icon\": \"description\",\n                        \"display_fields\": null,\n                        \"related\": null\n                    }\n                ]\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/menulist",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "menulist"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Mail",
+          "item": [
+            {
+              "name": "Get Email List",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/email?page=1&limit=10&start=2026-02-01&end=2026-02-05",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "email"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "start",
+                      "value": "2026-02-01"
+                    },
+                    {
+                      "key": "end",
+                      "value": "2026-02-05"
+                    },
+                    {
+                      "key": "tag",
+                      "value": null,
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Email Data",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/email/{{MailId}}",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "email",
+                    "{{MailId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Emails",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"65015997bb41934d886cbd4e\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/email/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "email",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Email Tags",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "username",
+                      "value": "developer",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "developer",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/email/tags",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "email",
+                    "tags"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Review",
+          "item": [
+            {
+              "name": "Apply SinglePage",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/review/single/{{SinglePageId}}?lang=zh",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "review",
+                    "single",
+                    "{{SinglePageId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Apply Collection Data",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "localhost:9453/dcsn/review/collection/{{CollectionId}}/{{CollectionDataId}}?lang=zh",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "review",
+                    "collection",
+                    "{{CollectionId}}",
+                    "{{CollectionDataId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lang",
+                      "value": "zh",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Member",
+          "item": [
+            {
+              "name": "Get Member List",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/members?page=1&limit=10",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Member Data",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/members/{{memberId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "{{memberId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Member",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\":\"tommyliu722@hotmail.com\",\n    \"username\":\"Tommy\",\n    \"password\":\"Qwer4321\",\n    \"phone\":\"0987654321\",\n    \"birthday\":\"1982-07-22T00:00:00Z\",\n    \"custom_fields\": {\n        \"blocks\": [\n            {\n                \"fields\": [\n                    {\n                        \"column\": 100,\n                        \"flexible\": [],\n                        \"id\": \"field-mq6a1py9-3nhvtf\",\n                        \"key\": \"field1\",\n                        \"label\": \"\",\n                        \"type\": \"text\"\n                    },\n                    {\n                        \"column\": 100,\n                        \"flexible\": [],\n                        \"id\": \"field-mq6a2uf3-t1hy8m\",\n                        \"key\": \"field2\",\n                        \"label\": \"\",\n                        \"type\": \"text\"\n                    }\n                ],\n                \"id\": \"block-mq6a16lr-73mlcg\",\n                \"key\": \"block_nxd2aw\",\n                \"label\": {\n                    \"en_US\": \"新區塊\",\n                    \"zh-TW\": \"額外欄位\"\n                },\n                \"title\": {\n                    \"en_US\": \"新區塊\",\n                    \"zh-TW\": \"額外欄位\"\n                }\n            }\n        ]\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/members",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Custom Fields",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/members/customfields",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "customfields"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Custom Fields",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/members/customfields",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "customfields"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Member",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n    \"69aff630bc3b1dd4d583b939\"\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:9453/dcsn/members",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9453",
+                  "path": [
+                    "dcsn",
+                    "members"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Member",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"username\": \"Tommy\",\n    \"birthday\": \"1982-07-22T00:00:00Z\",\n    \"phone\": \"0987654321\",\n    \"is_blocked\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/members/{{memberId}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "{{memberId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Member Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/members/settings",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "settings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Post Member Settings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email_verify_callback_uri\":\"\",\n    \"login_redirect_uri\":\"\",\n    \"forget_pass_callback_uri\":\"\",\n    \"register_callback_uri\":\"\",\n    \"token_ttl\":3600,\n    \"oauth_line\":{\n        \"client_id\":\"\",\n        \"client_secret\":\"\"\n    },\n    \"oauth_google\":{\n        \"client_id\":\"\",\n        \"client_secret\":\"\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/members/settings",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "members",
+                    "settings"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "CORS Setting",
+          "item": [
+            {
+              "name": "Get CORS Origins",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/cors/origins",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "cors",
+                    "origins"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add CORS Origin",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"origins\":[\n        \"https://example.com\", \n        \"https://foo.com\"\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/cors/origins",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "cors",
+                    "origins"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove CORS Origin",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"origins\":[\n        \"https://example.com\", \n        \"https://foo.com\"\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/dcsn/cors/origins",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "cors",
+                    "origins"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Logs",
+          "item": [
+            {
+              "name": "GetAuditLogs",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwtToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/dcsn/logs/audit?page=1&limit=20&action_prefix=admin.login.",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "dcsn",
+                    "logs",
+                    "audit"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "resource",
+                      "value": "admin/collection",
+                      "disabled": true
+                    },
+                    {
+                      "key": "only_errors",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "action_prefix",
+                      "value": "admin.login.",
+                      "description": "前綴匹配，如 admin.collection."
+                    },
+                    {
+                      "key": "from",
+                      "value": "2026-05-01T00:00:00+08:00",
+                      "description": "時間區間（RFC3339）",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-06-01T00:00:00+08:00",
+                      "description": "時間區間（RFC3339）",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GetLoginUserInfo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/dcns/get_login_user",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "dcns",
+                "get_login_user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetContentList",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{host}}/dcsn/getcontentlist?type=all",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "dcsn",
+                "getcontentlist"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "all",
+                  "description": "{all, available}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Parse Content Data",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"article\": [\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"title\",\n          \"label\": \"標題\",\n          \"placeholder\": \"請輸入標題\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"測試單頁\"\n        },\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"slug\",\n          \"label\": \"網址\",\n          \"placeholder\": \"網址名稱\",\n          \"prefix\": \"https://test.com/\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"測試單頁\"\n        }\n      ],\n      \"key\": \"default\"\n    },\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"name\",\n          \"label\": \"名稱\",\n          \"placeholder\": \"\",\n          \"type\": \"text\",\n          \"validation\": \"\",\n          \"value\": \"測試AAA\"\n        },\n        {\n          \"column\": 50,\n          \"helper\": \"\",\n          \"key\": \"email\",\n          \"label\": \"Email\",\n          \"placeholder\": \"\",\n          \"type\": \"email\",\n          \"validation\": \"\",\n          \"value\": \"tommyliu722@hotmail.com\"\n        }\n      ],\n      \"key\": \"新增區塊\",\n      \"title\": \"新增區塊\"\n    }\n  ],\n  \"aside\": [\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"key\": \"id\",\n          \"label\": \"id\",\n          \"placeholder\": \"請輸入ID\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"single1\"\n        },\n        {\n          \"key\": \"name\",\n          \"label\": \"名稱\",\n          \"placeholder\": \"請輸入名稱\",\n          \"type\": \"text\",\n          \"validation\": \"required\",\n          \"value\": \"單頁一\"\n        },\n        {\n          \"helper\": \"範例 https://test.com/works/\\n[Slug 在前端會自動帶入] \",\n          \"key\": \"prefix\",\n          \"label\": \"網址前綴\",\n          \"placeholder\": \"請輸入網址前綴\",\n          \"type\": \"url\",\n          \"validation\": \"required\",\n          \"value\": \"https://test.com/\"\n        }\n      ],\n      \"key\": \"post_meta\",\n      \"title\": \"基本設定\"\n    },\n    {\n      \"devShow\": true,\n      \"fields\": [\n        { \"key\": \"icon\", \"label\": \"ICON\", \"type\": \"icon\", \"value\": \"\" }\n      ],\n      \"key\": \"icon\",\n      \"title\": \"ICON 設定\"\n    },\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"key\": \"status\",\n          \"label\": \"發佈狀態\",\n          \"options\": [\n            { \"label\": \"已發佈\", \"value\": \"published\" },\n            { \"label\": \"草稿\", \"value\": \"draft\" },\n            { \"label\": \"垃圾\", \"value\": \"trash\" }\n          ],\n          \"type\": \"dropdown\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"date_created\",\n          \"label\": \"發佈日期\",\n          \"placeholder\": \"請選擇發佈日期\",\n          \"range\": false,\n          \"type\": \"date\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"author\",\n          \"label\": \"作者\",\n          \"options\": [],\n          \"type\": \"dropdown\",\n          \"value\": \"\"\n        }\n      ],\n      \"key\": \"post_status\",\n      \"title\": \"狀態設定\"\n    },\n    {\n      \"devShow\": false,\n      \"fields\": [\n        {\n          \"helper\": \"\",\n          \"key\": \"og_title\",\n          \"label\": \"標題\",\n          \"placeholder\": \"請輸入標題\",\n          \"type\": \"text\",\n          \"value\": \"\"\n        },\n        {\n          \"helper\": \"建議字數不超過150\",\n          \"key\": \"og_description\",\n          \"label\": \"描述\",\n          \"placeholder\": \"請輸入描述\",\n          \"type\": \"textarea\",\n          \"value\": \"\"\n        },\n        {\n          \"key\": \"og_image\",\n          \"label\": \"社群分享圖片\",\n          \"max\": 1,\n          \"min\": 1,\n          \"options\": [],\n          \"type\": \"media\",\n          \"value\": []\n        }\n      ],\n      \"key\": \"seo\",\n      \"title\": \"SEO 設定\"\n    },\n    {\n      \"devShow\": true,\n      \"fields\": [\n        {\n          \"key\": \"display_fields\",\n          \"label\": \"\",\n          \"options\": [\n            { \"label\": \"是否隱藏基本欄位\", \"value\": \"hide_default_fields\" }\n          ],\n          \"type\": \"checkbox\",\n          \"value\": []\n        }\n      ],\n      \"key\": \"show_default_fields\",\n      \"title\": \"欄位顯示設定\"\n    }\n  ]\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:9453/dcsn/parsecontentdata",
+              "host": [
+                "localhost"
+              ],
+              "port": "9453",
+              "path": [
+                "dcsn",
+                "parsecontentdata"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Member API",
+      "item": [
+        {
+          "name": "member_profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{memberToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{host}}/member/profile",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "member",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update_member_profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{memberToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "Tommy Liu",
+                  "type": "text",
+                  "uuid": "edbd591d-fb61-4402-b316-ee486c32193e"
+                },
+                {
+                  "key": "birthday",
+                  "value": "1982-07-22",
+                  "type": "text",
+                  "uuid": "4515a6ef-83ca-47b7-a220-325b11b0d5a9"
+                },
+                {
+                  "key": "phone",
+                  "value": "0987654323",
+                  "type": "text",
+                  "uuid": "bd9f8a0b-72a1-41b3-b6bb-b270b4b06629"
+                },
+                {
+                  "key": "gender",
+                  "value": "male",
+                  "type": "text",
+                  "uuid": "46d9e39e-d551-4273-bd55-abe73c47a24a"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "uuid": "95a1f35d-ddfa-455c-b35a-32bce32b247a",
+                  "src": "/Users/tommyliu/Downloads/face.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/member/profile",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "member",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change_password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{memberToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"old_password\":\"aB77099890bbcc@\",\n    \"new_password\":\"89156102\",\n    \"confirm_password\":\"89156102\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/member/changepass",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "member",
+                "changepass"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_favorite_events",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{memberToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{host}}/member/favorite_events",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "member",
+                "favorite_events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member_favorite_events",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{memberToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"event_ids\": [\n        \"6a16c509c9677e7bc59b7a04\", \n        \"6a16c509c9677e7bc59b7a03\"\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/member/favorite_events",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "member",
+                "favorite_events"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json()",
+              "",
+              "pm.environment.set(\"jwtToken\", jsonData.token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "developer",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "developer",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{host}}/dcsn/login",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "dcsn",
+            "login"
+          ]
+        },
+        "description": "Authenticates a user and returns a JWT token along with basic profile information.\n\n## Request\n\n**Method:** POST  \n**URL:** `{{host}}/dcsn/login`  \n**Content-Type:** `application/x-www-form-urlencoded`\n\n### Body Parameters\n\n| Parameter | Type | Required | Description |\n| --- | --- | --- | --- |\n| `username` | string | Yes | The user's login name |\n| `password` | string | Yes | The user's password |\n\n## Response\n\nReturns a JSON object with the authenticated user's profile and a JWT token.\n\n### Response Body\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `email` | string | The user's email address |\n| `language` | string | The user's preferred language (e.g. `zh-TW`) |\n| `name` | string | The user's display name |\n| `role` | string | The user's role (e.g. `developer`) |\n| `token` | string | JWT token to be used for authenticated requests |\n\n## Post-response Script\n\nAfter a successful response, the `jwtToken` environment variable is automatically set to the returned token value for use in subsequent requests."
+      },
+      "response": []
+    },
+    {
+      "name": "LINE Login Test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=2009808249&redirect_uri=https://squash-conical-magnitude.ngrok-free.dev/api/member_line_login&state=line_login&scope=profile%20openid%20email",
+          "protocol": "https",
+          "host": [
+            "access",
+            "line",
+            "me"
+          ],
+          "path": [
+            "oauth2",
+            "v2.1",
+            "authorize"
+          ],
+          "query": [
+            {
+              "key": "response_type",
+              "value": "code"
+            },
+            {
+              "key": "client_id",
+              "value": "2009808249"
+            },
+            {
+              "key": "redirect_uri",
+              "value": "https://squash-conical-magnitude.ngrok-free.dev/api/member_line_login"
+            },
+            {
+              "key": "state",
+              "value": "line_login"
+            },
+            {
+              "key": "scope",
+              "value": "profile%20openid%20email"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Launcher Status",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jwtToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/dcsn/launcher/status",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "dcsn",
+            "launcher",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Launcher Setup",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"site_name\": \"SAUSAGE CMS\",\n  \"default_language\": \"zh-TW\",\n  \"developer\": {\n    \"username\": \"developer\",\n    \"password\": \"aB77099890bbcc@\"\n  },\n  \"storage\": {\n    \"mode\": \"ftp\",\n    \"ftp\": {\n      \"host\": \"taf-13-ftp.e-s.tw\",\n      \"port\": 21,\n      \"user\": \"TAF-13-FTP-user\",\n      \"password\": \"aB77099890bbcc@\",\n      \"directory\": \"/\",\n      \"thumbnail_directory\": \"/thumbnails\",\n      \"media_url\": \"https://taf-13-ftp.e-s.tw\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{host}}/dcsn/launcher/setup",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "dcsn",
+            "launcher",
+            "setup"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "apiUrl",
+      "value": "http://localhost:9453"
+    },
+    {
+      "key": "RoleId",
+      "value": "editor"
+    },
+    {
+      "key": "CollectionDataId",
+      "value": "65015997bb41934d886cbd4e"
+    },
+    {
+      "key": "NewContentId",
+      "value": "test"
+    },
+    {
+      "key": "ContentType",
+      "value": "collection"
+    },
+    {
+      "key": "SinglePageId",
+      "value": "test"
+    },
+    {
+      "key": "tagId",
+      "value": "yyy"
+    },
+    {
+      "key": "tag-related",
+      "value": "news"
+    },
+    {
+      "key": "CategoryId",
+      "value": ""
+    },
+    {
+      "key": "Related",
+      "value": ""
+    },
+    {
+      "key": "CategoryDataId",
+      "value": ""
+    },
+    {
+      "key": "FilePath",
+      "value": ""
+    },
+    {
+      "key": "EmailId",
+      "value": ""
+    },
+    {
+      "key": "MailId",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "ContentId",
+      "value": ""
+    }
+  ]
+}
