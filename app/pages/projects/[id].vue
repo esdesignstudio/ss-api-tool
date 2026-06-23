@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ApiDetail, SendResponse, TreeData } from '../../composables/useApiState'
+import { sendInBrowser } from '../../composables/useClientSender'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,6 +23,20 @@ const currentApi = ref<ApiDetail | null>(null)
 const originalApi = ref<ApiDetail | null>(null)
 const sending = ref(false)
 const response = ref<SendResponse | null>(null)
+
+const sendModeKey = computed(() => `ssapi:sendMode:${projectId.value}`)
+const sendMode = ref<'proxy' | 'browser'>('proxy')
+onMounted(() => {
+    const v = localStorage.getItem(sendModeKey.value)
+    if (v === 'browser' || v === 'proxy') sendMode.value = v
+})
+watch(sendMode, (v) => {
+    if (typeof window !== 'undefined') localStorage.setItem(sendModeKey.value, v)
+})
+const sendModeItems = [
+    { value: 'proxy', label: 'Proxy (server)' },
+    { value: 'browser', label: 'Browser' }
+]
 
 const dirty = computed(() => {
     if (!currentApi.value || !originalApi.value) return false
@@ -61,25 +76,30 @@ const saveApi = async () => {
 }
 
 const sendRequest = async () => {
-    if (!currentApi.value) return
+    if (!currentApi.value || !tree.value) return
     sending.value = true
     response.value = null
     try {
-        const r = await $fetch<SendResponse>('/api/send', {
-            method: 'POST',
-            body: {
-                api_id: currentApi.value.id,
-                project_id: currentApi.value.project_id,
-                method: currentApi.value.method,
-                url: currentApi.value.url,
-                headers: currentApi.value.headers,
-                query: currentApi.value.query,
-                body_type: currentApi.value.body_type,
-                body: currentApi.value.body,
-                auth: currentApi.value.auth,
-                post_response_rules: currentApi.value.post_response_rules
-            }
-        })
+        let r: SendResponse
+        if (sendMode.value === 'browser') {
+            r = await sendInBrowser(currentApi.value, tree.value, projectId.value)
+        } else {
+            r = await $fetch<SendResponse>('/api/send', {
+                method: 'POST',
+                body: {
+                    api_id: currentApi.value.id,
+                    project_id: currentApi.value.project_id,
+                    method: currentApi.value.method,
+                    url: currentApi.value.url,
+                    headers: currentApi.value.headers,
+                    query: currentApi.value.query,
+                    body_type: currentApi.value.body_type,
+                    body: currentApi.value.body,
+                    auth: currentApi.value.auth,
+                    post_response_rules: currentApi.value.post_response_rules
+                }
+            })
+        }
         response.value = r
         if (r.applied_vars.some(v => v.ok)) {
             await refreshTree()
@@ -298,6 +318,26 @@ const rightWidth = ref(300)
                         icon="i-lucide-settings"
                         @click="showEnvManager = true"
                     />
+                </div>
+
+                <div class="flex items-center gap-2 ml-2">
+                    <span class="text-xs text-[var(--text-3)]">Send via</span>
+                    <USelect
+                        v-model="sendMode"
+                        :items="sendModeItems"
+                        size="xs"
+                        class="w-36"
+                    />
+                    <span
+                        v-if="sendMode === 'browser'"
+                        class="text-[10px] text-[var(--amber-fg)]"
+                        title="Browser 模式直接由瀏覽器發送，可打到 localhost / 內網，但需對方允許 CORS。Set-Cookie 後處理無法生效。"
+                    >
+                        <UIcon
+                            name="i-lucide-info"
+                            class="size-3.5 inline"
+                        />
+                    </span>
                 </div>
                 <div class="flex-1" />
                 <UButton
