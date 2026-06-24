@@ -66,11 +66,21 @@ const updateApi = (patch: Partial<ApiDetail>) => {
     currentApi.value = { ...currentApi.value, ...patch }
 }
 
+const stripTransient = (body: ApiDetail['body']) => {
+    if (!Array.isArray(body)) return body
+    return body.map((kv) => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { _file, _fileName, ...rest } = kv
+        return rest
+    })
+}
+
 const saveApi = async () => {
     if (!currentApi.value) return
     const { id, project_id, ...payload } = currentApi.value
+    payload.body = stripTransient(payload.body)
     await $fetch(`/api/apis/${id}`, { method: 'PATCH', body: payload })
-    originalApi.value = JSON.parse(JSON.stringify(currentApi.value))
+    originalApi.value = JSON.parse(JSON.stringify({ ...currentApi.value, body: payload.body }))
     toast.add({ title: '已儲存', color: 'success' })
     await refreshTree()
 }

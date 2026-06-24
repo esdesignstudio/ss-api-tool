@@ -230,8 +230,19 @@ const formatSize = (n: number) => {
                 <KeyValueTable
                     v-else
                     :model-value="bodyKv"
+                    :show-file-type="api.body_type === 'form-data'"
                     @update:model-value="emit('update', { body: $event })"
                 />
+                <p
+                    v-if="api.body_type === 'form-data' && bodyKv.some(b => b.type === 'file')"
+                    class="text-xs text-[var(--amber-fg)] flex items-center gap-1.5"
+                >
+                    <UIcon
+                        name="i-lucide-info"
+                        class="size-3.5"
+                    />
+                    檔案僅在 Browser 模式 Send 才會實際上傳；Proxy 模式會送出空欄位。
+                </p>
             </div>
             <AuthEditor
                 v-else-if="tab === 'auth'"

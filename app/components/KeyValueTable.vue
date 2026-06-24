@@ -4,6 +4,7 @@ import type { KeyValue } from '../composables/useApiState'
 const props = defineProps<{
     modelValue: KeyValue[]
     showDescription?: boolean
+    showFileType?: boolean
     keyPlaceholder?: string
     valuePlaceholder?: string
 }>()
@@ -34,6 +35,11 @@ const remove = (idx: number) => {
     arr.splice(idx, 1)
     emit('update:modelValue', arr)
 }
+
+const onFilePick = (idx: number, ev: Event) => {
+    const f = (ev.target as HTMLInputElement).files?.[0] || null
+    update(idx, { _file: f, _fileName: f?.name || '', value: f?.name || '' })
+}
 </script>
 
 <template>
@@ -44,6 +50,12 @@ const remove = (idx: number) => {
                     <th class="w-8 px-2 py-1.5" />
                     <th class="text-left px-2 py-1.5 font-medium">
                         Key
+                    </th>
+                    <th
+                        v-if="showFileType"
+                        class="text-left px-2 py-1.5 font-medium w-20"
+                    >
+                        Type
                     </th>
                     <th class="text-left px-2 py-1.5 font-medium">
                         Value
@@ -80,8 +92,49 @@ const remove = (idx: number) => {
                             @input="update(idx, { key: ($event.target as HTMLInputElement).value })"
                         >
                     </td>
+                    <td
+                        v-if="showFileType"
+                        class="px-1 py-0.5 align-middle"
+                    >
+                        <select
+                            :value="row.type || 'text'"
+                            :disabled="!!(row as any)._new"
+                            class="w-full bg-transparent px-2 py-1 outline-none text-[var(--text-2)] text-xs"
+                            @change="update(idx, { type: ($event.target as HTMLSelectElement).value as 'text' | 'file', _file: null, _fileName: '', value: '' })"
+                        >
+                            <option value="text">
+                                Text
+                            </option>
+                            <option value="file">
+                                File
+                            </option>
+                        </select>
+                    </td>
                     <td class="px-1 py-0.5 align-middle">
+                        <label
+                            v-if="row.type === 'file' && !(row as any)._new"
+                            class="flex items-center gap-2 px-2 py-1 cursor-pointer"
+                        >
+                            <input
+                                type="file"
+                                class="hidden"
+                                @change="onFilePick(idx, $event)"
+                            >
+                            <UIcon
+                                name="i-lucide-paperclip"
+                                class="size-3.5 text-[var(--text-3)] flex-shrink-0"
+                            />
+                            <span
+                                v-if="row._fileName || row.value"
+                                class="text-xs text-[var(--text)] truncate"
+                            >{{ row._fileName || row.value }}</span>
+                            <span
+                                v-else
+                                class="text-xs text-[var(--text-4)]"
+                            >Select file…</span>
+                        </label>
                         <input
+                            v-else
                             :value="row.value"
                             :placeholder="valuePlaceholder || 'value'"
                             class="w-full bg-transparent px-2 py-1 outline-none text-[var(--text)] placeholder:text-[var(--text-4)] font-mono text-xs"

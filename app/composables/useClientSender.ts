@@ -135,7 +135,13 @@ export const sendInBrowser = async (
         const fd = new FormData()
         for (const kv of (Array.isArray(api.body) ? api.body : [])) {
             if (!kv.enabled || !kv.key) continue
-            fd.append(resolveStr(kv.key, vars), resolveStr(kv.value || '', vars))
+            const k = resolveStr(kv.key, vars)
+            if (kv.type === 'file') {
+                if (kv._file instanceof File) fd.append(k, kv._file, kv._file.name)
+                // 沒選檔案就略過
+            } else {
+                fd.append(k, resolveStr(kv.value || '', vars))
+            }
         }
         bodyInit = fd
     }

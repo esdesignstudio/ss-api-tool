@@ -10,6 +10,10 @@ export type KeyValue = {
     value: string
     enabled: boolean
     description?: string
+    type?: 'text' | 'file'
+    // _file 不會持久化；換 API 或 reload 就消失（Postman 行為相同）
+    _file?: File | null
+    _fileName?: string
 }
 
 export type PostResponseRule = {
